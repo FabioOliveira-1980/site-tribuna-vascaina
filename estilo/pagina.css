@@ -29,9 +29,12 @@ h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--mar
 .abas a { color:var(--faixa-suave); text-decoration:none; border-bottom:4px solid transparent; padding:8px 20px 6px; font:600 24px/1.2 var(--condensada); text-transform:uppercase; letter-spacing:.5px; margin-bottom:-3px; white-space:nowrap; }
 .abas a:hover { color:var(--faixa-texto); }
 .abas a.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
-.apoio { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; padding:7px 12px; background:var(--cartao); border-bottom:1px solid var(--linha); }
+.apoio { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; padding:7px 12px; background:var(--cartao); border-bottom:1px solid var(--linha); }
 .apoio-botao { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border:1px solid var(--forte); border-radius:2px; color:var(--texto); font:600 17px/1.3 var(--condensada); text-transform:uppercase; letter-spacing:.3px; text-decoration:none; }
 .apoio-botao:hover { background:var(--forte); color:var(--cartao); }
+/* Quem somos no canto direito, alinhado com as bandeiras; no celular, cada botão numa ponta. */
+.apoio .direita { position:absolute; right:28px; }
+@media (max-width:640px) { .apoio { justify-content:space-between; padding:7px 16px; } .apoio .direita { position:static; } }
 .apoio-botao svg { width:20px; height:20px; }
 
 /* Live grande, vídeo embaixo dela, Shorts em pé ao lado. */
