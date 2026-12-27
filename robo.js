@@ -22,7 +22,8 @@ function registrar(msg) {
 try {
   if (!fs.existsSync(path.join(COPIA, '.git'))) {
     const aqui = (...a) => rodar('git', a, __dirname).trim();
-    rodar('git', ['clone', '--quiet', aqui('remote', 'get-url', 'origin'), COPIA], __dirname);
+    // Sem converter fim de linha: senão o Windows acusa mudança onde não há.
+    rodar('git', ['clone', '--quiet', '-c', 'core.autocrlf=false', aqui('remote', 'get-url', 'origin'), COPIA], __dirname);
     for (const c of ['user.name', 'user.email']) git('config', c, aqui('config', c));
   }
   git('fetch', '--quiet', 'origin');
@@ -41,6 +42,6 @@ try {
   if (falha) throw falha;
 } catch (e) {
   // Nada se perde: a próxima rodada recomeça do que está no GitHub.
-  registrar('ERRO ' + String(e.stderr || e.message).trim().split('\n').pop());
+  registrar('ERRO ' + String(e.stderr || e.message).trim().split('\n').filter((l) => !l.startsWith('warning:')).pop() || e.message);
   process.exitCode = 1;
 }
