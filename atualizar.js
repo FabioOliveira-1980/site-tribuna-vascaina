@@ -24,8 +24,12 @@ async function baixar(url) {
 }
 
 async function lerAba(aba) {
-  const html = await baixar(`https://www.youtube.com/channel/${CANAL}/${aba}?hl=pt-BR&gl=BR`);
-  const m = html.match(/ytInitialData = (\{.*?\});<\/script>/s);
+  // De vez em quando (1 em 12) o YouTube entrega a página em outro formato: tentar de novo resolve.
+  let m = null;
+  for (let vez = 0; vez < 4 && !m; vez++) {
+    const html = await baixar(`https://www.youtube.com/channel/${CANAL}/${aba}?hl=pt-BR&gl=BR`);
+    m = html.match(/ytInitialData = (\{.*?\});<\/script>/s);
+  }
   if (!m) throw new Error('página sem a lista de vídeos');
   const abas = JSON.parse(m[1]).contents.twoColumnBrowseResultsRenderer.tabs;
   const aberta = abas.find((t) => t.tabRenderer?.selected)?.tabRenderer;
