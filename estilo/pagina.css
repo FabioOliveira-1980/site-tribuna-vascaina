@@ -1,0 +1,68 @@
+/* Barlow Condensed: licença OFL (OFL.txt). */
+@font-face { font-family:"Barlow Condensed"; src:url(barlow-condensed-600.woff2) format("woff2"); font-weight:600; font-display:swap; }
+@font-face { font-family:"Barlow Condensed"; src:url(barlow-condensed-700.woff2) format("woff2"); font-weight:700; font-display:swap; }
+:root { --fundo:#efefef; --cartao:#fff; --texto:#141414; --suave:#666; --linha:#e1e1e1; --vermelho:#c8102e;
+  --faixa:#111; --faixa-diagonal:#3a3a3a; --faixa-texto:#fff; --faixa-suave:#bdbdbd; --condensada:"Barlow Condensed","Arial Narrow",sans-serif; }
+:root[data-tema="escuro"] { --fundo:#0d0d0d; --cartao:#1a1a1a; --texto:#f2f2f2; --suave:#b5b5b5; --linha:#2c2c2c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font-family:"Segoe UI",system-ui,sans-serif; }
+.miolo { max-width:1200px; margin:0 auto; padding-left:20px; padding-right:20px; }
+a:focus-visible, button:focus-visible { outline:3px solid var(--vermelho); outline-offset:3px; }
+
+/* Topo: mesmo modelo do site Competições Vasco 2027. */
+header { --margem:16px; --logo:120px; position:relative; color:var(--faixa-texto); border-bottom:3px solid var(--vermelho);
+  background:linear-gradient(118deg, var(--faixa) 0 50%, var(--faixa-diagonal) 50% 63%, var(--faixa) 63%); min-height:calc(var(--logo) + 2 * var(--margem));
+  padding:var(--margem) 28px 0; display:flex; flex-direction:column; justify-content:space-between; }
+header .logo { position:absolute; left:28px; top:var(--margem); width:var(--logo); height:var(--logo); object-fit:contain; }
+.topo { margin-left:calc(var(--logo) + 20px); display:flex; justify-content:flex-end; align-items:flex-start; flex-wrap:wrap; gap:8px 20px; }
+h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--margem) + var(--logo) / 2); transform:translateY(-50%);
+  margin:0; font:700 clamp(26px,2.7vw,40px)/1.1 var(--condensada); text-transform:uppercase; letter-spacing:.5px; }
+.infos { text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.5; }
+.assinatura { color:var(--faixa-texto); font-weight:500; font-size:12px; }
+.botao-tema { display:inline-flex; align-items:center; gap:6px; margin-top:4px; padding:4px 10px; background:transparent; color:var(--faixa-texto); border:1px solid #6a6a6a; border-radius:2px; font:inherit; font-size:13px; cursor:pointer; }
+.botao-tema:hover { border-color:#fff; }
+.botao-tema svg { width:15px; height:15px; }
+.bandeiras { position:absolute; right:28px; bottom:10px; display:flex; gap:6px; }
+.bandeiras img { height:18px; width:auto; display:block; box-shadow:0 0 0 1px rgba(127,127,127,.45); }
+.abas { display:flex; justify-content:center; gap:6px; }
+.abas a { color:var(--faixa-suave); text-decoration:none; border-bottom:4px solid transparent; padding:8px 20px 6px; font:600 24px/1.2 var(--condensada); text-transform:uppercase; letter-spacing:.5px; margin-bottom:-3px; white-space:nowrap; }
+.abas a:hover { color:var(--faixa-texto); }
+.abas a.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
+.inscrever { background:var(--vermelho); color:#fff; text-decoration:none; font:700 21px/1 var(--condensada); text-transform:uppercase; padding:15px 22px; border-radius:2px; }
+.inscrever:hover { background:#a50d26; }
+
+/* Live grande, vídeo embaixo dela, Shorts em pé ao lado. */
+main { display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-areas:"live shorts" "video shorts"; gap:24px; align-items:start; padding-top:28px; padding-bottom:28px; }
+#live { grid-area:live; } #video { grid-area:video; } #shorts { grid-area:shorts; }
+.cartao { display:block; background:var(--cartao); border:1px solid var(--linha); color:inherit; text-decoration:none; border-radius:2px; overflow:hidden; }
+.capa { position:relative; aspect-ratio:16/9; background:#262626; overflow:hidden; }
+.capa img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+.cartao:hover .capa img { transform:scale(1.03); }
+#shorts .capa { aspect-ratio:9/16; }
+.duracao { position:absolute; right:10px; bottom:10px; background:rgba(0,0,0,.85); color:#fff; padding:3px 7px; border-radius:3px; font-size:14px; font-weight:600; }
+.texto { padding:16px 18px 18px; }
+.linha { margin:0 0 8px; display:flex; gap:12px; align-items:baseline; color:var(--suave); font-size:15px; }
+.tipo { color:var(--texto); font:700 20px/1 var(--condensada); text-transform:uppercase; border-left:4px solid var(--vermelho); padding-left:8px; }
+h2 { margin:0 0 14px; font-size:18px; line-height:1.35; font-weight:600; overflow-wrap:anywhere; }
+#live h2 { font-size:22px; }
+.ir { display:inline-block; font:700 18px/1 var(--condensada); text-transform:uppercase; border-bottom:2px solid var(--vermelho); padding-bottom:4px; }
+.no-ar { box-shadow:0 0 0 3px var(--vermelho); }
+.no-ar .tipo { background:var(--vermelho); color:#fff; border:0; padding:5px 9px; border-radius:3px; }
+
+footer { display:flex; justify-content:center; padding-top:4px; padding-bottom:36px; }
+
+@media (min-width:901px) {
+  #video { display:grid; grid-template-columns:44% 1fr; align-items:center; }
+}
+@media (max-width:1100px) { .bandeiras { position:static; justify-content:flex-end; margin:4px 0 6px; } .bandeiras img { height:15px; } .abas a { font-size:20px; padding:8px 12px 6px; } }
+@media (max-width:900px) {
+  header { --logo:72px; }
+  h1 { position:static; transform:none; font-size:28px; width:100%; }
+  .topo { justify-content:flex-start; }
+  .infos { text-align:left; font-size:14px; }
+  main { grid-template-columns:minmax(0,1fr); grid-template-areas:"live" "video" "shorts"; padding-top:20px; }
+  #shorts { width:100%; max-width:420px; justify-self:center; }
+  #live h2 { font-size:19px; }
+}
+@media (max-width:640px) { header { padding-left:16px; padding-right:16px; } header .logo { left:16px; } .abas { flex-wrap:wrap; gap:0; } .abas a { font-size:18px; padding:8px 10px 6px; letter-spacing:0; margin-bottom:0; } }
+@media (prefers-reduced-motion:reduce) { .capa img { transition:none; } }

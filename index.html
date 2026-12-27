@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: só roda scripts deste site; imagens só daqui e do YouTube. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribuna Vascaína</title>
+<meta name="description" content="A última live, o último vídeo e o último Shorts do canal Tribuna Vascaína.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="estilo/pagina.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.png" alt="">
+  <div class="topo">
+    <h1>Tribuna Vascaína</h1>
+    <div class="infos">
+      <div>A voz da torcida do Vasco da Gama</div>
+      <div class="assinatura">Desenvolvido por Fabio Oliveira</div>
+      <button class="botao-tema" id="botaoTema" type="button"></button>
+    </div>
+  </div>
+  <div class="bandeiras">
+    <img src="estilo/bandeira-rj.svg" alt="Bandeira do Rio de Janeiro" title="Rio de Janeiro">
+    <img src="estilo/bandeira-brasil.svg" alt="Bandeira do Brasil" title="Brasil">
+    <img src="estilo/bandeira-portugal.svg" alt="Bandeira de Portugal" title="Portugal">
+    <img src="estilo/bandeira-israel.svg" alt="Bandeira de Israel" title="Israel">
+  </div>
+  <nav class="abas">
+    <a class="ativa" href="./" aria-current="page">Início</a>
+    <a href="https://www.youtube.com/@tribunavascaina/streams" target="_blank" rel="noopener">Lives</a>
+    <a href="https://www.youtube.com/@tribunavascaina/videos" target="_blank" rel="noopener">Vídeos</a>
+    <a href="https://www.youtube.com/@tribunavascaina/shorts" target="_blank" rel="noopener">Shorts</a>
+    <a href="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/" target="_blank" rel="noopener">Competições 2027</a>
+  </nav>
+</header>
+
+<main class="miolo">
+  <a class="cartao" id="live" href="https://www.youtube.com/@tribunavascaina/streams" target="_blank" rel="noopener">
+    <div class="capa"></div>
+    <div class="texto">
+      <p class="linha"><span class="tipo">Última live</span><span class="data"></span></p>
+      <h2>Lives do canal</h2>
+      <span class="ir">Assistir no YouTube</span>
+    </div>
+  </a>
+  <a class="cartao" id="video" href="https://www.youtube.com/@tribunavascaina/videos" target="_blank" rel="noopener">
+    <div class="capa"></div>
+    <div class="texto">
+      <p class="linha"><span class="tipo">Último vídeo</span><span class="data"></span></p>
+      <h2>Vídeos do canal</h2>
+      <span class="ir">Assistir no YouTube</span>
+    </div>
+  </a>
+  <a class="cartao" id="shorts" href="https://www.youtube.com/@tribunavascaina/shorts" target="_blank" rel="noopener">
+    <div class="capa"></div>
+    <div class="texto">
+      <p class="linha"><span class="tipo">Último Shorts</span><span class="data"></span></p>
+      <h2>Shorts do canal</h2>
+      <span class="ir">Assistir no YouTube</span>
+    </div>
+  </a>
+</main>
+
+<footer class="miolo"><a class="inscrever" href="https://www.youtube.com/@tribunavascaina?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal</a></footer>
+<script src="dados/videos.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
