@@ -1,9 +1,10 @@
 /* Barlow Condensed: licença OFL (OFL.txt). */
 @font-face { font-family:"Barlow Condensed"; src:url(barlow-condensed-600.woff2) format("woff2"); font-weight:600; font-display:swap; }
 @font-face { font-family:"Barlow Condensed"; src:url(barlow-condensed-700.woff2) format("woff2"); font-weight:700; font-display:swap; }
-:root { --fundo:#efefef; --cartao:#fff; --texto:#141414; --suave:#666; --linha:#e1e1e1; --vermelho:#c8102e;
+:root { color-scheme:light; --forte:#141414; --fundo:#efefef; --cartao:#fff; --texto:#141414; --suave:#6b6b6b; --linha:#e1e1e1; --vermelho:#c8102e;
   --faixa:#111; --faixa-diagonal:#3a3a3a; --faixa-texto:#fff; --faixa-suave:#bdbdbd; --condensada:"Barlow Condensed","Arial Narrow",sans-serif; }
-:root[data-tema="escuro"] { --fundo:#0d0d0d; --cartao:#1a1a1a; --texto:#f2f2f2; --suave:#b5b5b5; --linha:#2c2c2c; }
+/* Mesmas cores do Competições Vasco 2027: no modo escuro o topo também inverte e fica branco. */
+:root[data-tema="escuro"] { color-scheme:dark; --fundo:#0e0e0e; --cartao:#181818; --texto:#ececec; --suave:#9a9a9a; --linha:#2b2b2b; --forte:#ececec; --faixa:#fff; --faixa-diagonal:#d2d2d2; --faixa-texto:#141414; --faixa-suave:#5f5f5f; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--fundo); color:var(--texto); font-family:"Segoe UI",system-ui,sans-serif; }
 .miolo { max-width:1200px; margin:0 auto; padding-left:20px; padding-right:20px; }
@@ -19,8 +20,8 @@ h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--mar
   margin:0; font:700 clamp(26px,2.7vw,40px)/1.1 var(--condensada); text-transform:uppercase; letter-spacing:.5px; }
 .infos { text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.5; }
 .assinatura { color:var(--faixa-texto); font-weight:500; font-size:12px; }
-.botao-tema { display:inline-flex; align-items:center; gap:6px; margin-top:4px; padding:4px 10px; background:transparent; color:var(--faixa-texto); border:1px solid #6a6a6a; border-radius:2px; font:inherit; font-size:13px; cursor:pointer; }
-.botao-tema:hover { border-color:#fff; }
+.botao-tema { margin-top:4px; display:inline-flex; align-items:center; gap:6px; background:transparent; color:var(--faixa-suave); border:0; padding:4px 0; font:inherit; font-size:14px; cursor:pointer; }
+.botao-tema:hover { color:var(--faixa-texto); text-decoration:underline; }
 .botao-tema svg { width:15px; height:15px; }
 .bandeiras { position:absolute; right:28px; bottom:10px; display:flex; gap:6px; }
 .bandeiras img { height:18px; width:auto; display:block; box-shadow:0 0 0 1px rgba(127,127,127,.45); }
@@ -28,8 +29,10 @@ h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--mar
 .abas a { color:var(--faixa-suave); text-decoration:none; border-bottom:4px solid transparent; padding:8px 20px 6px; font:600 24px/1.2 var(--condensada); text-transform:uppercase; letter-spacing:.5px; margin-bottom:-3px; white-space:nowrap; }
 .abas a:hover { color:var(--faixa-texto); }
 .abas a.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
-.inscrever { background:var(--vermelho); color:#fff; text-decoration:none; font:700 21px/1 var(--condensada); text-transform:uppercase; padding:15px 22px; border-radius:2px; }
-.inscrever:hover { background:#a50d26; }
+.apoio { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; padding:7px 12px; background:var(--cartao); border-bottom:1px solid var(--linha); }
+.apoio-botao { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border:1px solid var(--forte); border-radius:2px; color:var(--texto); font:600 17px/1.3 var(--condensada); text-transform:uppercase; letter-spacing:.3px; text-decoration:none; }
+.apoio-botao:hover { background:var(--forte); color:var(--cartao); }
+.apoio-botao svg { width:20px; height:20px; }
 
 /* Live grande, vídeo embaixo dela, Shorts em pé ao lado. */
 main { display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-areas:"live shorts" "video shorts"; gap:24px; align-items:start; padding-top:28px; padding-bottom:28px; }
@@ -49,7 +52,13 @@ h2 { margin:0 0 14px; font-size:18px; line-height:1.35; font-weight:600; overflo
 .no-ar { box-shadow:0 0 0 3px var(--vermelho); }
 .no-ar .tipo { background:var(--vermelho); color:#fff; border:0; padding:5px 9px; border-radius:3px; }
 
-footer { display:flex; justify-content:center; padding-top:4px; padding-bottom:36px; }
+.rodape { text-align:center; color:var(--suave); font-size:15px; padding:4px 16px 32px; }
+.assinatura-rodape { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:6px; font-weight:500; font-size:12.5px; }
+.assinatura-rodape img { width:12px; height:12px; }
+.rodape a { color:var(--suave); }
+.rodape .assinatura-rodape a { text-decoration:none; }
+.rodape a:hover { color:var(--texto); text-decoration:underline; }
+.nao-oficial { max-width:640px; margin:10px auto 0; font-size:13px; line-height:1.5; }
 
 @media (min-width:901px) {
   #video { display:grid; grid-template-columns:44% 1fr; align-items:center; }
@@ -66,3 +75,24 @@ footer { display:flex; justify-content:center; padding-top:4px; padding-bottom:3
 }
 @media (max-width:640px) { header { padding-left:16px; padding-right:16px; } header .logo { left:16px; } .abas { flex-wrap:wrap; gap:0; } .abas a { font-size:18px; padding:8px 10px 6px; letter-spacing:0; margin-bottom:0; } }
 @media (prefers-reduced-motion:reduce) { .capa img { transition:none; } }
+
+/* Páginas de texto: Quem somos e Política de Privacidade. */
+header.simples { min-height:0; padding:16px 28px; flex-direction:row; justify-content:flex-start; align-items:center; gap:20px; }
+header.simples .logo { position:static; width:72px; height:72px; }
+header.simples h1 { position:static; transform:none; width:auto; font-size:34px; }
+header.simples a { color:var(--faixa-suave); font-size:16px; text-decoration:none; }
+header.simples a:hover { color:var(--faixa-texto); }
+header.simples .botao-tema { margin:0 0 0 auto; }
+main.texto-corrido { display:block; max-width:820px; margin:0 auto; padding:24px 16px; }
+.texto-corrido section { background:var(--cartao); border:1px solid var(--linha); border-radius:2px; padding:20px 26px; font-size:17px; line-height:1.6; overflow-wrap:anywhere; }
+.texto-corrido h2 { font:700 24px/1.3 var(--condensada); text-transform:uppercase; margin:28px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--forte); }
+.texto-corrido h2:first-child { margin-top:8px; }
+.texto-corrido section a { color:var(--vermelho); }
+[data-tema="escuro"] .texto-corrido section a { color:#ff6b7f; }
+.atualizada { color:var(--suave); font-size:15px; }
+@media (max-width:600px) {
+  header.simples { padding:12px 16px; gap:12px; }
+  header.simples .logo { width:52px; height:52px; }
+  header.simples h1 { font-size:25px; }
+  .texto-corrido section { padding:16px; }
+}
