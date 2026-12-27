@@ -1,7 +1,8 @@
 // Descobre a última live, o último vídeo e o último Shorts do canal e grava em dados/videos.js.
 // Lê as abas públicas do canal no YouTube (Ao vivo, Vídeos, Shorts). Não precisa de chave.
 // Se uma aba falhar, fica o que já estava gravado, e o comando termina com erro para o aviso aparecer.
-// Uso: node atualizar.js
+// Uso: node atualizar.js        (os três)
+//      node atualizar.js live   (só a live)
 const fs = require('fs');
 const path = require('path');
 
@@ -76,12 +77,14 @@ function escolherShorts(conteudos) {
 }
 
 // A lista só diz "há 3 dias"; a data exata está na página do vídeo. Sem ela, o site só não mostra a data.
-async function buscarData(id) {
+async function buscarData(id, aoVivo) {
   try {
     const html = await baixar(`https://www.youtube.com/watch?v=${id}&hl=pt-BR`);
-    const d = html.match(/"startTimestamp":"([^"]+)"/) || html.match(/"publishDate":"([^"]+)"/);
-    return d ? new Date(d[1]).toISOString() : null;
-  } catch { return null; }
+    // Numa live, "publishDate" pode ser o dia em que ela foi agendada: só vale a hora em que começou.
+    const d = html.match(/"startTimestamp":"([^"]+)"/) || (!aoVivo && html.match(/"publishDate":"([^"]+)"/));
+    if (d) return new Date(d[1]).toISOString();
+  } catch {}
+  return aoVivo ? new Date().toISOString() : null;
 }
 
 function lerGravado() {
@@ -91,11 +94,13 @@ function lerGravado() {
 (async () => {
   const antes = lerGravado();
   const depois = { ...antes };
+  const so = process.argv[2];
   for (const [nome, aba, pegar] of [['live', 'streams', escolher], ['video', 'videos', escolher], ['shorts', 'shorts', escolherShorts]]) {
+    if (so && so !== nome) continue;
     try {
       const novo = pegar(await lerAba(aba));
       const velho = antes[nome];
-      novo.data = (velho?.id === novo.id && velho.data) || await buscarData(novo.id);
+      novo.data = (velho?.id === novo.id && velho.data) || await buscarData(novo.id, novo.aoVivo);
       if (velho?.id === novo.id && mesmaCapa(velho.capa, novo.capa)) novo.capa = velho.capa;
       depois[nome] = novo;
       console.log(`${nome}: ${novo.titulo}`);

@@ -1,2 +1,4 @@
 .claude/
 *.tmp
+.robo/
+robo.log*

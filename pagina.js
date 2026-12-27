@@ -1,6 +1,12 @@
 // Preenche os três cartões com dados/videos.js. Cada cartão é um link para o YouTube: nada toca aqui.
+// Com a página aberta, confere de minuto em minuto se entrou live ou vídeo novo.
 (function () {
   const HORA = 3600e3;
+  const TEXTOS = {
+    live: ['Última live', 'Assistir no YouTube'],
+    video: ['Último vídeo', 'Assistir no YouTube'],
+    shorts: ['Último Shorts', 'Assistir no YouTube'],
+  };
 
   function quando(iso) {
     if (!iso) return '';
@@ -16,25 +22,29 @@
   function preencher(nome, v) {
     const cartao = document.getElementById(nome);
     if (!cartao || !v) return; // sem dados, o cartão continua levando para a aba do canal
+    const por = (seletor, texto) => { cartao.querySelector(seletor).textContent = texto; };
+    // Trava: se a atualização parar no meio de uma live, o aviso some sozinho depois de 8 horas.
+    const noAr = Boolean(v.aoVivo && v.data && Date.now() - new Date(v.data) < 8 * HORA);
+
     cartao.href = v.link;
-    cartao.querySelector('h2').textContent = v.titulo.replace(/\s*#[\p{L}\p{N}_]+/gu, '').trim() || v.titulo;
-    cartao.querySelector('.data').textContent = quando(v.data);
+    cartao.classList.toggle('no-ar', noAr);
+    por('.tipo', noAr ? 'Ao vivo agora' : TEXTOS[nome][0]);
+    por('.ir', noAr ? 'Entrar na live no YouTube' : TEXTOS[nome][1]);
+    por('.data', noAr ? '' : quando(v.data));
+    por('h2', v.titulo.replace(/\s*#[\p{L}\p{N}_]+/gu, '').trim() || v.titulo);
 
     const capa = cartao.querySelector('.capa');
-    const img = document.createElement('img');
-    img.alt = '';
-    img.onerror = () => img.remove();
-    img.src = v.capa;
-    capa.prepend(img);
-
-    // Trava: se a atualização parar no meio de uma live, o aviso some sozinho depois de 8 horas.
-    const noAr = v.aoVivo && v.data && Date.now() - new Date(v.data) < 8 * HORA;
-    if (noAr) {
-      cartao.classList.add('no-ar');
-      cartao.querySelector('.tipo').textContent = 'Ao vivo agora';
-      cartao.querySelector('.data').textContent = '';
-      cartao.querySelector('.ir').textContent = 'Entrar na live no YouTube';
-    } else if (v.duracao) {
+    let img = capa.querySelector('img');
+    if (!img || img.getAttribute('src') !== v.capa) {
+      if (img) img.remove();
+      img = document.createElement('img');
+      img.alt = '';
+      img.onerror = (e) => e.target.remove();
+      img.src = v.capa;
+      capa.prepend(img);
+    }
+    capa.querySelector('.duracao')?.remove();
+    if (!noAr && v.duracao) {
       const d = document.createElement('span');
       d.className = 'duracao';
       d.textContent = v.duracao;
@@ -42,6 +52,22 @@
     }
   }
 
-  const dados = window.VIDEOS || {};
-  for (const nome of ['live', 'video', 'shorts']) preencher(nome, dados[nome]);
+  function mostrar(dados) {
+    for (const nome of Object.keys(TEXTOS)) preencher(nome, dados[nome]);
+  }
+
+  async function conferir() {
+    if (document.hidden) return;
+    try {
+      const r = await fetch('dados/videos.js', { cache: 'no-store' });
+      if (!r.ok) return;
+      const texto = await r.text();
+      mostrar(JSON.parse(texto.slice(texto.indexOf('{'), texto.lastIndexOf('}') + 1)));
+    } catch {} // sem internet: fica o que está na tela
+  }
+
+  mostrar(window.VIDEOS || {});
+  conferir(); // o arquivo carregado com a página pode ter vindo da memória do navegador
+  setInterval(conferir, 60e3);
+  document.addEventListener('visibilitychange', conferir);
 })();
