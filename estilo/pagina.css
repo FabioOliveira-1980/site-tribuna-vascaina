@@ -56,6 +56,10 @@ main { display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-ar
 .tipo { color:var(--texto); font:700 20px/1 var(--condensada); text-transform:uppercase; border-left:4px solid var(--vermelho); padding-left:8px; }
 h2 { margin:0 0 14px; font-size:18px; line-height:1.35; font-weight:600; overflow-wrap:anywhere; }
 #live h2 { font-size:22px; }
+/* Resumo da descrição do YouTube: 3 linhas no máximo; o resto a pessoa descobre no vídeo. */
+.resumo { margin:-4px 0 14px; color:var(--suave); font-size:15.5px; line-height:1.5; white-space:pre-line; overflow-wrap:anywhere;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }
+.resumo:empty { display:none; }
 .ir { display:inline-block; font:700 18px/1 var(--condensada); text-transform:uppercase; border-bottom:2px solid var(--vermelho); padding-bottom:4px; }
 .no-ar { box-shadow:0 0 0 3px var(--vermelho); }
 .no-ar .tipo { background:var(--vermelho); color:#fff; border:0; padding:5px 9px; border-radius:3px; }

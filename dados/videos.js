@@ -6,7 +6,8 @@ window.VIDEOS = {
     "duracao": "2:24:34",
     "aoVivo": false,
     "link": "https://www.youtube.com/watch?v=6g8KjxsNJnY",
-    "data": "2026-12-27T00:35:06.000Z"
+    "data": "2026-12-27T00:35:06.000Z",
+    "resumo": "Na pauta: VASCO ENCAMINHA VENDA DO NUNO, JAIR NA SERIE B, BARCA AO MAR."
   },
   "video": {
     "id": "i_X7wgLZs1I",
@@ -15,7 +16,8 @@ window.VIDEOS = {
     "duracao": "26:03",
     "aoVivo": false,
     "link": "https://www.youtube.com/watch?v=i_X7wgLZs1I",
-    "data": "2026-12-19T20:30:08.000Z"
+    "data": "2026-12-19T20:30:08.000Z",
+    "resumo": "CBF vai punir clubes que recorrerem à Justiça para derrubar sanções do Fair Play Financeiro. Vasco encerra negociações para contratar Richarlison por falta de consenso interno. Preferência de Rodrigo Caetano é o Vasco, afirma jornalista; veja vídeo. Vasco estaria interessado no volante argentino Franco Ibarra, do Rosario Central. Justiça determina o fim da recuperação judicial do Vasco. \"Marco no processo de reestruturação\"."
   },
   "shorts": {
     "id": "1zvLvZT4sVU",

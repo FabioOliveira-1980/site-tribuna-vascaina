@@ -80,15 +80,35 @@ function escolherShorts(conteudos) {
   };
 }
 
-// A lista só diz "há 3 dias"; a data exata está na página do vídeo. Sem ela, o site só não mostra a data.
-async function buscarData(id, aoVivo) {
-  try {
-    const html = await baixar(`https://www.youtube.com/watch?v=${id}&hl=pt-BR`);
-    // Numa live, "publishDate" pode ser o dia em que ela foi agendada: só vale a hora em que começou.
-    const d = html.match(/"startTimestamp":"([^"]+)"/) || (!aoVivo && html.match(/"publishDate":"([^"]+)"/));
-    if (d) return new Date(d[1]).toISOString();
-  } catch {}
-  return aoVivo ? new Date().toISOString() : null;
+// Resumo que o Fabio escreve no começo da descrição do YouTube, de preferência com 📌.
+// Sem 📌, valem as primeiras linhas, menos quando são o texto pronto do canal (começa com ⚫⚪ ou 💢).
+function lerResumo(descricao) {
+  const blocos = descricao.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  let partes = blocos.filter((b) => b.startsWith('📌'));
+  if (!partes.length && blocos[0] && !/^(⚫|⚪|💢)/u.test(blocos[0])) partes = [blocos[0]];
+  const texto = partes.join('\n')
+    .replace(/https?:\/\/\S+|📌|\*/gu, '')
+    .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+  return texto.length > 500 ? texto.slice(0, 500).replace(/\s+\S*$/, '') + '…' : texto;
+}
+
+// Descrição sem resumo: usa os assuntos do título, que ele separa com "|".
+function resumoDoTitulo(titulo) {
+  const assuntos = titulo.split('|').map((a) => a.replace(/#\S+/g, '').replace(/\s+/g, ' ').trim())
+    .filter((a) => a && !/^tribuna vasca[ií]na/i.test(a));
+  return assuntos.length > 1 ? 'Na pauta: ' + assuntos.map((a) => a.replace(/[.!,;]+$/, '')).join(', ') + '.' : '';
+}
+
+// Data exata e resumo estão na página do vídeo (a lista só diz "há 3 dias").
+async function lerPagina(item) {
+  const html = await baixar(`https://www.youtube.com/watch?v=${item.id}&hl=pt-BR`);
+  // Numa live, "publishDate" pode ser o dia em que ela foi agendada: só vale a hora em que começou.
+  const d = html.match(/"startTimestamp":"([^"]+)"/) || (!item.aoVivo && html.match(/"publishDate":"([^"]+)"/));
+  const t = html.match(/"shortDescription":("(?:[^"\\]|\\.)*")/);
+  return {
+    data: d ? new Date(d[1]).toISOString() : null,
+    resumo: t ? lerResumo(JSON.parse(t[1])) || resumoDoTitulo(item.titulo) : null,
+  };
 }
 
 function lerGravado() {
@@ -104,7 +124,12 @@ function lerGravado() {
     try {
       const novo = pegar(await lerAba(aba));
       const velho = antes[nome];
-      novo.data = (velho?.id === novo.id && velho.data) || await buscarData(novo.id, novo.aoVivo);
+      const mesmo = velho?.id === novo.id ? velho : null;
+      // Relê a página quando o vídeo é novo e na conferência completa, para pegar descrição corrigida.
+      let lido = {};
+      if (!mesmo?.data || (nome !== 'shorts' && (!so || !mesmo.resumo))) lido = await lerPagina(novo).catch(() => ({}));
+      novo.data = mesmo?.data || lido.data || (novo.aoVivo ? new Date().toISOString() : null);
+      if (nome !== 'shorts') novo.resumo = lido.resumo || mesmo?.resumo || resumoDoTitulo(novo.titulo);
       if (velho?.id === novo.id && mesmaCapa(velho.capa, novo.capa)) novo.capa = velho.capa;
       depois[nome] = novo;
       console.log(`${nome}: ${novo.titulo}`);

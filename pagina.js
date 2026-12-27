@@ -33,6 +33,8 @@
     por('.data', noAr ? '' : quando(v.data));
     por('h2', v.titulo.replace(/\s*#[\p{L}\p{N}_]+/gu, '').trim() || v.titulo);
 
+    if (nome !== 'shorts') por('.resumo', v.resumo || '');
+
     const capa = cartao.querySelector('.capa');
     let img = capa.querySelector('img');
     if (!img || img.getAttribute('src') !== v.capa) {
