@@ -37,11 +37,16 @@
 
     const capa = cartao.querySelector('.capa');
     let img = capa.querySelector('img');
-    if (!img || img.getAttribute('src') !== v.capa) {
+    if (!img || img.dataset.capa !== v.capa) {
       if (img) img.remove();
       img = document.createElement('img');
       img.alt = '';
-      img.onerror = (e) => e.target.remove();
+      img.dataset.capa = v.capa;
+      // Capa que não abre: tenta a versão padrão do vídeo antes de desistir.
+      const reservas = ['hq720', 'hqdefault'].map((n) => `https://i.ytimg.com/vi/${v.id}/${n}.jpg`).filter((u) => u !== v.capa);
+      img.onerror = (e) => {
+        if (reservas.length) e.target.src = reservas.shift(); else e.target.remove();
+      };
       img.src = v.capa;
       capa.prepend(img);
     }

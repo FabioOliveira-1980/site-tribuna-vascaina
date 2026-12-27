@@ -12,7 +12,7 @@ window.VIDEOS = {
   "video": {
     "id": "i_X7wgLZs1I",
     "titulo": "RECUPERAÇÃO JUDICIAL ACABOU? | FRANCO IBARRA no VASCO? | CBF com PUNIÇÕES | TCHAU RICHARLISON!",
-    "capa": "https://i.ytimg.com/vi/i_X7wgLZs1I/hq720_custom_1.jpg?sqp=CKS0wtkG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD7PhkGNwR8Nn_g7raYRZjYhvsBDA",
+    "capa": "https://i.ytimg.com/vi/i_X7wgLZs1I/hq720.jpg",
     "duracao": "26:03",
     "aoVivo": false,
     "link": "https://www.youtube.com/watch?v=i_X7wgLZs1I",

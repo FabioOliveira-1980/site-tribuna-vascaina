@@ -38,8 +38,8 @@ async function lerAba(aba) {
   return (aberta.content?.richGridRenderer?.contents || []).map((x) => x.richItemRenderer?.content).filter(Boolean);
 }
 
-// O YouTube alterna entre capas em teste (..._custom_1, _custom_2) e muda o fim do endereço: não é novidade.
-const mesmaCapa = (a, b) => [a, b].map((u) => u.split('?')[0].replace(/_custom_\d+/, '')).every((u, i, l) => u === l[0]);
+// Só o fim do endereço (?sqp=...) mudou: é a mesma capa, não é novidade.
+const mesmaCapa = (a, b) => a.split('?')[0] === b.split('?')[0];
 const maior = (fontes) => [...fontes].sort((a, b) => b.width * b.height - a.width * a.height)[0].url;
 
 function lerItem(conteudo) {
@@ -52,7 +52,8 @@ function lerItem(conteudo) {
   return {
     id: v.contentId,
     titulo: meta.title.content,
-    capa: maior(v.contentImage.thumbnailViewModel.image.sources),
+    // Endereço fixo, sempre com a capa atual. O da lista pode ser de uma capa em teste, que o YouTube apaga depois.
+    capa: `https://i.ytimg.com/vi/${v.contentId}/hq720.jpg`,
     duracao: selos.map((s) => s.text).find((t) => /^\d+(:\d\d)+$/.test(t)) || null,
     aoVivo: selos.some((s) => /_LIVE$/.test(s.badgeStyle || '') || /^ao vivo$/i.test(s.text || '')),
     soMembros: /membros/i.test(JSON.stringify(meta.metadata?.contentMetadataViewModel?.metadataRows || [])),
