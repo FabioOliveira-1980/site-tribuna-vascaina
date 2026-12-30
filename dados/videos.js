@@ -1,13 +1,13 @@
 window.VIDEOS = {
   "live": {
-    "id": "6g8KjxsNJnY",
-    "titulo": "VASCO ENCAMINHA VENDA DO NUNO | JAIR  NA SERIE B | BARCA AO MAR! | Tribuna Vascaína - 26/12/26",
-    "capa": "https://i.ytimg.com/vi/6g8KjxsNJnY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBeki6fbNaDI18UUsOuNQM6qWATEg",
-    "duracao": "2:24:34",
-    "aoVivo": false,
-    "link": "https://www.youtube.com/watch?v=6g8KjxsNJnY",
-    "data": "2026-12-27T00:35:06.000Z",
-    "resumo": "Na pauta: VASCO ENCAMINHA VENDA DO NUNO, JAIR NA SERIE B, BARCA AO MAR."
+    "id": "5ZuuPp-su0o",
+    "titulo": "🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO | ANRESF E VASCO SAF | Tribuna Vascaína - 29/12/26",
+    "capa": "https://i.ytimg.com/vi/5ZuuPp-su0o/hq720.jpg",
+    "duracao": null,
+    "aoVivo": true,
+    "link": "https://www.youtube.com/watch?v=5ZuuPp-su0o",
+    "data": "2026-12-29T23:59:32.000Z",
+    "resumo": "Na pauta: 🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO, ANRESF E VASCO SAF."
   },
   "video": {
     "id": "i_X7wgLZs1I",
