@@ -1,10 +1,10 @@
 window.VIDEOS = {
   "live": {
     "id": "5ZuuPp-su0o",
-    "titulo": "🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO | ANRESF E VASCO SAF | Tribuna Vascaína - 29/12/26",
+    "titulo": "🎤 RECEBEMOS O ADVOGADO JOSÉ AMÉRICO | ANRESF, VASCO SAF E RESENHA | Tribuna Vascaína - 29/12/26",
     "capa": "https://i.ytimg.com/vi/5ZuuPp-su0o/hq720.jpg",
-    "duracao": null,
-    "aoVivo": true,
+    "duracao": "2:23:20",
+    "aoVivo": false,
     "link": "https://www.youtube.com/watch?v=5ZuuPp-su0o",
     "data": "2026-12-29T23:59:32.000Z",
     "resumo": "Na pauta: 🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO, ANRESF E VASCO SAF."
