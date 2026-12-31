@@ -10,14 +10,14 @@ window.VIDEOS = {
     "resumo": "Na pauta: 🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO, ANRESF E VASCO SAF."
   },
   "video": {
-    "id": "i_X7wgLZs1I",
-    "titulo": "RECUPERAÇÃO JUDICIAL ACABOU? | FRANCO IBARRA no VASCO? | CBF com PUNIÇÕES | TCHAU RICHARLISON!",
-    "capa": "https://i.ytimg.com/vi/i_X7wgLZs1I/hq720.jpg",
-    "duracao": "26:03",
+    "id": "Y9YZ81x04l0",
+    "titulo": "LUCAS RODRIGUES no VASCO? Como ele pode sair do GOIÁS na justiça.✂️",
+    "capa": "https://i.ytimg.com/vi/Y9YZ81x04l0/hq720.jpg",
+    "duracao": "5:14",
     "aoVivo": false,
-    "link": "https://www.youtube.com/watch?v=i_X7wgLZs1I",
-    "data": "2026-12-19T20:30:08.000Z",
-    "resumo": "CBF vai punir clubes que recorrerem à Justiça para derrubar sanções do Fair Play Financeiro. Vasco encerra negociações para contratar Richarlison por falta de consenso interno. Preferência de Rodrigo Caetano é o Vasco, afirma jornalista; veja vídeo. Vasco estaria interessado no volante argentino Franco Ibarra, do Rosario Central. Justiça determina o fim da recuperação judicial do Vasco. \"Marco no processo de reestruturação\"."
+    "link": "https://www.youtube.com/watch?v=Y9YZ81x04l0",
+    "data": null,
+    "resumo": ""
   },
   "shorts": {
     "id": "1zvLvZT4sVU",
