@@ -10,20 +10,20 @@ window.VIDEOS = {
     "resumo": "Na pauta: 🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO, ANRESF E VASCO SAF."
   },
   "video": {
-    "id": "Y9YZ81x04l0",
-    "titulo": "LUCAS RODRIGUES no VASCO? Como ele pode sair do GOIÁS na justiça.✂️",
-    "capa": "https://i.ytimg.com/vi/Y9YZ81x04l0/hq720.jpg",
-    "duracao": "5:14",
+    "id": "NQD2L66bxG4",
+    "titulo": "A ANRESF jogou a LEILA no colo do VASCO?✂️",
+    "capa": "https://i.ytimg.com/vi/NQD2L66bxG4/hq720.jpg",
+    "duracao": "3:59",
     "aoVivo": false,
-    "link": "https://www.youtube.com/watch?v=Y9YZ81x04l0",
+    "link": "https://www.youtube.com/watch?v=NQD2L66bxG4",
     "data": null,
     "resumo": ""
   },
   "shorts": {
-    "id": "1zvLvZT4sVU",
-    "titulo": "🎄FELIZ NATAL, VASCAÍNO! MENSAGEM ESPECIAL.🎄💢 #vasco #shorts",
-    "capa": "https://i.ytimg.com/vi/1zvLvZT4sVU/hq720.jpg?sqp=-oaymwEdCJUDENAFSFXyq4qpAw8IARUAAIhCcAHAAQbQAQE=&rs=AOn4CLCfRE6aBtGWM30k1O-smjM3aQ1h5w",
-    "link": "https://www.youtube.com/shorts/1zvLvZT4sVU",
-    "data": "2026-12-24T21:00:34.000Z"
+    "id": "8ml7NJQUZwo",
+    "titulo": "VEM AÍ UM 2027 GIGANTE PARA O VASCO! 🚀 #vascodagama #shorts",
+    "capa": "https://i.ytimg.com/vi/8ml7NJQUZwo/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDsaCCw2vfFV2JBan7D6nMEmNVZKQ",
+    "link": "https://www.youtube.com/shorts/8ml7NJQUZwo",
+    "data": null
   }
 };
