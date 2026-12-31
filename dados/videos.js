@@ -10,12 +10,12 @@ window.VIDEOS = {
     "resumo": "Na pauta: 🎤VAMOS RECEBER ADVOGADO JOSÉ AMÉRICO, ANRESF E VASCO SAF."
   },
   "video": {
-    "id": "NQD2L66bxG4",
-    "titulo": "A ANRESF jogou a LEILA no colo do VASCO?✂️",
-    "capa": "https://i.ytimg.com/vi/NQD2L66bxG4/hq720.jpg",
-    "duracao": "3:59",
+    "id": "n4ijJGP2n7M",
+    "titulo": "VASCO saiu da UTI! O que muda após a RECUPERAÇÃO JUDICIAL.✂️",
+    "capa": "https://i.ytimg.com/vi/n4ijJGP2n7M/hq720.jpg",
+    "duracao": "4:04",
     "aoVivo": false,
-    "link": "https://www.youtube.com/watch?v=NQD2L66bxG4",
+    "link": "https://www.youtube.com/watch?v=n4ijJGP2n7M",
     "data": null,
     "resumo": ""
   },
