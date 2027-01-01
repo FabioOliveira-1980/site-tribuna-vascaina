@@ -16,14 +16,14 @@ window.VIDEOS = {
     "duracao": "2:17",
     "aoVivo": false,
     "link": "https://www.youtube.com/watch?v=0Q1jSG5jKxQ",
-    "data": null,
-    "resumo": ""
+    "data": "2027-01-01T15:00:00.000Z",
+    "resumo": "Anresf: quando sai a resposta da SAF do Vasco?"
   },
   "shorts": {
     "id": "8ml7NJQUZwo",
     "titulo": "VEM AÍ UM 2027 GIGANTE PARA O VASCO! 🚀 #vascodagama #shorts",
     "capa": "https://i.ytimg.com/vi/8ml7NJQUZwo/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDsaCCw2vfFV2JBan7D6nMEmNVZKQ",
     "link": "https://www.youtube.com/shorts/8ml7NJQUZwo",
-    "data": null
+    "data": "2026-12-31T15:00:00.000Z"
   }
 };

@@ -19,7 +19,8 @@ function registrar(msg) {
   fs.appendFileSync(LOG, `${new Date().toLocaleString('pt-BR')}  ${msg}\n`);
 }
 
-try {
+// Deixa a cópia igual ao que está no GitHub.
+function preparar() {
   if (!fs.existsSync(path.join(COPIA, '.git'))) {
     const aqui = (...a) => rodar('git', a, __dirname).trim();
     // Sem converter fim de linha: senão o Windows acusa mudança onde não há.
@@ -28,6 +29,16 @@ try {
   }
   git('fetch', '--quiet', 'origin');
   git('reset', '--hard', '--quiet', 'origin/main');
+}
+
+try {
+  try { preparar(); } catch (e) {
+    if (/unable to access|could not resolve|timed? ?out|ETIMEDOUT/i.test(`${e.stderr} ${e.message}`)) throw e; // só falta de internet
+    // PC desligado no meio de uma gravação corrompe a cópia. Ela é descartável: apaga e baixa de novo.
+    registrar('Cópia com defeito, refazendo: ' + String(e.stderr || e.message).trim().split('\n').pop());
+    fs.rmSync(COPIA, { recursive: true, force: true, maxRetries: 3 });
+    preparar();
+  }
 
   const tudo = process.argv[2] === 'tudo' || new Date().getMinutes() % 10 < 2;
   let falha = null;

@@ -100,15 +100,26 @@ function resumoDoTitulo(titulo) {
   return assuntos.length > 1 ? 'Na pauta: ' + assuntos.map((a) => a.replace(/[.!,;]+$/, '')).join(', ') + '.' : '';
 }
 
-// Data exata e resumo estão na página do vídeo (a lista só diz "há 3 dias").
+// Data escrita na página: "Transmissão iniciada há 4 minutos", "Transmitido ao vivo em 29 de dez. de 2026", "1 de jan. de 2027".
+function lerData(texto) {
+  const ha = texto.match(/há (\d+) (segundo|minuto|hora)/);
+  if (ha) return new Date(Date.now() - ha[1] * { segundo: 1e3, minuto: 60e3, hora: 3600e3 }[ha[2]]).toISOString();
+  const dia = texto.match(/(\d{1,2}) de ([a-z]{3})[a-zç]*\.? de (\d{4})/i);
+  const mes = dia ? ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'].indexOf(dia[2].toLowerCase()) : -1;
+  return mes < 0 ? null : new Date(Date.UTC(dia[3], mes, dia[1], 15)).toISOString(); // meio-dia de Brasília: não muda de dia
+}
+
+// Data e resumo estão na página do vídeo (a lista só diz "há 3 dias").
+// O YouTube às vezes não entrega os dados do player ("startTimestamp", "shortDescription"); a parte visível da página vem sempre.
 async function lerPagina(item) {
   const html = await baixar(`https://www.youtube.com/watch?v=${item.id}&hl=pt-BR`);
-  // Numa live, "publishDate" pode ser o dia em que ela foi agendada: só vale a hora em que começou.
-  const d = html.match(/"startTimestamp":"([^"]+)"/) || (!item.aoVivo && html.match(/"publishDate":"([^"]+)"/));
-  const t = html.match(/"shortDescription":("(?:[^"\\]|\\.)*")/);
+  const texto = (re) => { const m = html.match(re); return m ? JSON.parse(m[1]) : null; };
+  const inicio = texto(/"startTimestamp":("[^"]+")/);
+  const visivel = texto(/"dateText":\{"simpleText":("(?:[^"\\]|\\.)*")/);
+  const descricao = texto(/"shortDescription":("(?:[^"\\]|\\.)*")/) ?? texto(/"attributedDescription":\{"content":("(?:[^"\\]|\\.)*")/);
   return {
-    data: d ? new Date(d[1]).toISOString() : null,
-    resumo: t ? lerResumo(JSON.parse(t[1])) || resumoDoTitulo(item.titulo) : null,
+    data: inicio ? new Date(inicio).toISOString() : visivel && lerData(visivel),
+    resumo: descricao === null ? null : lerResumo(descricao) || resumoDoTitulo(item.titulo),
   };
 }
 
@@ -128,7 +139,7 @@ function lerGravado() {
       const mesmo = velho?.id === novo.id ? velho : null;
       // Relê a página quando o vídeo é novo e na conferência completa, para pegar descrição corrigida.
       let lido = {};
-      if (!mesmo?.data || (nome !== 'shorts' && (!so || !mesmo.resumo))) lido = await lerPagina(novo).catch(() => ({}));
+      if (!mesmo?.data || (nome !== 'shorts' && (!so || mesmo.resumo == null))) lido = await lerPagina(novo).catch(() => ({}));
       novo.data = mesmo?.data || lido.data || (novo.aoVivo ? new Date().toISOString() : null);
       if (nome !== 'shorts') novo.resumo = lido.resumo || mesmo?.resumo || resumoDoTitulo(novo.titulo);
       if (velho?.id === novo.id && mesmaCapa(velho.capa, novo.capa)) novo.capa = velho.capa;
