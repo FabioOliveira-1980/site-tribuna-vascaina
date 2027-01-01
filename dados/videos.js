@@ -3,8 +3,8 @@ window.VIDEOS = {
     "id": "f6pAdihnkrI",
     "titulo": "🎉FELIZ 2027 VASCAÍNOS - AO VIVO | MUITAS BENÇÃOS | Tribuna Vascaína - 01/01/27",
     "capa": "https://i.ytimg.com/vi/f6pAdihnkrI/hq720.jpg",
-    "duracao": null,
-    "aoVivo": true,
+    "duracao": "2:09:38",
+    "aoVivo": false,
     "link": "https://www.youtube.com/watch?v=f6pAdihnkrI",
     "data": "2027-01-01T14:50:07.526Z",
     "resumo": "Na pauta: 🎉FELIZ 2027 VASCAÍNOS - AO VIVO, MUITAS BENÇÃOS."
